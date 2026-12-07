@@ -2,13 +2,14 @@
 import { motion } from "motion/react";
 import { Section } from "@/components/layout/Section";
 import Link from "next/link";
+import ContactButton from "@/components/ui/ContactButton";
 
 export function Hero() {
   const easter_egg = "https://youtu.be/RKybAhTw8iE";
   return (
     <Section
       id="hero"
-      className="justify-center items-center text-center gap-6 md:gap-12"
+      className="relative justify-center items-center text-center gap-6 md:gap-12"
     >
       <motion.p
         initial={{ opacity: 0, y: 12 }}
@@ -16,7 +17,7 @@ export function Hero() {
         transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
         className="font-medium"
       >
-        Hi! I'm Artur Medeiros <br />
+        Hi! I&apos;m Artur Medeiros <br />
       </motion.p>
       <motion.p
         initial={{ opacity: 0, y: 16 }}
@@ -48,7 +49,7 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
           className="text-center text-gs-700 md:mt-10"
         >
-          @ são paulo ↔ brasil <br />
+          @ são paulo — brasil <br />
           <Link
             href={easter_egg}
             target="_blank"
@@ -57,6 +58,9 @@ export function Hero() {
             ฅ^•ﻌ•^ฅ
           </Link>
         </motion.p>
+      </div>
+      <div className="absolute bottom-4 md:bottom-10 right-4 md:right-10">
+        <ContactButton />
       </div>
     </Section>
   );

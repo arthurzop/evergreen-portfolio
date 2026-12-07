@@ -1,0 +1,81 @@
+"use client";
+
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { motion, useInView, type Variants } from "motion/react";
+import { Section } from "@/components/layout/Section";
+import { visuals } from "#site/content";
+import { VisualModal } from "@/components/visuals/VisualModal";
+import LinkButton from "../ui/LinkButton";
+
+const container: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08 } },
+};
+
+const card: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
+};
+
+type Visual = (typeof visuals)[number];
+
+export function VisualsPreview() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-15%" });
+  const [openSlug, setOpenSlug] = useState<string | null>(null);
+
+  const featured = visuals.slice(3, 6);
+  const openIndex = visuals.findIndex((v) => v.slug === openSlug);
+  const openVisual: Visual | null = openIndex >= 0 ? visuals[openIndex] : null;
+
+  return (
+    <Section id="visuals" className="justify-between bg-off-white/50">
+      <div className="font-bricolage flex flex-col gap-2">
+        <h2 className="text-6xl font-bold capitalize">/visuals</h2>
+        <p className="text-gs-400 hover:text-gs-600 flex items-center gap-2 w-fit">
+          <span>↳</span> peças gráficas soltas: social media, email marketing,
+          design gráfico, etc.
+        </p>
+      </div>
+
+      <motion.div
+        ref={ref}
+        variants={container}
+        initial="hidden"
+        animate={isInView ? "show" : "hidden"}
+        className="columns-2 md:columns-3 gap-4"
+      >
+        {featured.map((visual) => (
+          <motion.button
+            key={visual.slug}
+            variants={card}
+            onClick={() => setOpenSlug(visual.slug)}
+            className="block w-full mb-4 break-inside-avoid group cursor-pointer"
+          >
+            <Image
+              src={visual.images[0].src}
+              alt={visual.title}
+              width={visual.images[0].width}
+              height={visual.images[0].height}
+              className="w-full h-auto rounded-xl border border-white/30 transition-transform duration-300 group-hover:scale-[1.01]"
+              sizes="(min-width: 768px) 33vw, 50vw"
+            />
+          </motion.button>
+        ))}
+      </motion.div>
+
+      <div className="flex items-center justify-end">
+        <LinkButton text="ver todos os visuais" href="/visuals" />
+      </div>
+
+      {openVisual && (
+        <VisualModal
+          key={openVisual.slug}
+          visual={openVisual}
+          onClose={() => setOpenSlug(null)}
+        />
+      )}
+    </Section>
+  );
+}

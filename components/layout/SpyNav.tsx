@@ -9,12 +9,18 @@ export default function SpyNav() {
   const { items, activeId } = useToc();
   const [isHovered, setIsHovered] = useState(false);
   const [recentlyChanged, setRecentlyChanged] = useState(true);
+  const [prevActiveId, setPrevActiveId] = useState(activeId);
+
+  if (prevActiveId !== activeId) {
+    setPrevActiveId(activeId);
+    setRecentlyChanged(true);
+  }
 
   useEffect(() => {
-    setRecentlyChanged(true);
+    if (!recentlyChanged) return;
     const timer = setTimeout(() => setRecentlyChanged(false), LABEL_VISIBLE_MS);
     return () => clearTimeout(timer);
-  }, [activeId]);
+  }, [recentlyChanged]);
 
   if (!items.length) return null;
 
@@ -26,7 +32,7 @@ export default function SpyNav() {
     <nav
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="fixed hidden md:flex flex-col gap-2 right-8 top-1/2 -translate-y-1/2 z-10 p-4 bg-off-white/70 backdrop-blur-lg border border-gs-200 rounded-2xl  transition-all duration-200 w-auto"
+      className="fixed hidden md:flex flex-col gap-2 right-8 top-1/2 -translate-y-1/2 z-10 p-4 bg-white/45 backdrop-blur-md border border-white/30 rounded-2xl shadow-sm transition-all duration-200 w-auto"
     >
       {items.map((item) => {
         const isActive = item.id === activeId;

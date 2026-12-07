@@ -4,8 +4,6 @@ import { RegisterToc } from "@/components/layout/RegisterToc";
 import { MdxContent } from "@/components/project/MdxContent";
 import { ArticleHeader } from "@/components/article/ArticleHeader";
 import { ProjectNav } from "@/components/project/ProjectNav";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import SpyNav from "@/components/layout/SpyNav";
 
 export function generateStaticParams() {
@@ -34,6 +32,7 @@ export default async function ArticlePage({
       <ProjectNav
         prev={prev}
         next={next}
+        fixed
         basePath="/writing"
         backLabel="Todos os Textos"
       />

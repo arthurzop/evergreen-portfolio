@@ -20,7 +20,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://artur-medeiros.vercel.app"),
+  metadataBase: new URL("https://www.arturmedeiros.com.br"),
   title: "Artur Medeiros — UI & Product Designer",
   description:
     "UI & Product Designer de São Paulo. Um arquivo evergreen de projetos, escritos e experimentos.",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: "Artur Medeiros — UI & Product Designer",
     description:
       "UI & Product Designer baseado em São Paulo. Um arquivo evergreen de projetos, escritos e experimentos.",
-    url: "https://artur-medeiros.vercel.app",
+    url: "https://www.arturmedeiros.com.br",
     siteName: "Artur Medeiros",
     locale: "pt_BR",
     type: "website",

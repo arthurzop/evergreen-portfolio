@@ -21,8 +21,6 @@ export function VisualModal({
 }) {
   const [imgIndex, setImgIndex] = useState(0);
 
-  useEffect(() => setImgIndex(0), [visual.slug]);
-
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
@@ -51,10 +49,10 @@ export function VisualModal({
     >
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 lg:top-6 lg:right-6 text-gs-600 hover:text-black transition-colors flex gap-1 text-sm uppercase items-center cursor-pointer p-2 "
+        className="absolute top-4 right-4 lg:top-6 lg:right-6 flex items-center justify-center rounded-full border border-white/30 bg-white/45 backdrop-blur-md p-3 text-gs-700 shadow-sm transition-colors hover:bg-white/65 hover:text-night-black cursor-pointer"
+        aria-label="Fechar"
       >
-        <span className="hidden md:block"></span>
-        <X size={22} />
+        <X size={20} />
       </button>
 
       <div
@@ -77,7 +75,8 @@ export function VisualModal({
               <button
                 onClick={() => setImgIndex((i) => Math.max(0, i - 1))}
                 disabled={imgIndex === 0}
-                className="px-3 py-1 rounded-full bg-white/60 hover:bg-white disabled:opacity-30 transition-colors cursor-pointer"
+                className="px-3 py-2 rounded-full border border-white/30 bg-white/45 backdrop-blur-md shadow-sm hover:bg-white/65 disabled:opacity-30 transition-colors cursor-pointer text-gs-700"
+                aria-label="Imagem anterior"
               >
                 <ChevronLeft size={16} />
               </button>
@@ -90,6 +89,7 @@ export function VisualModal({
                     className={`h-1.5 rounded-full transition-all  ${
                       i === imgIndex ? "w-10 bg-green-700" : "w-1.5 bg-gs-500"
                     }`}
+                    aria-label={`Imagem ${i + 1}`}
                   />
                 ))}
               </div>
@@ -99,7 +99,8 @@ export function VisualModal({
                   setImgIndex((i) => Math.min(visual.images.length - 1, i + 1))
                 }
                 disabled={imgIndex === visual.images.length - 1}
-                className="px-3 py-1 rounded-full bg-white/60 hover:bg-white disabled:opacity-30 transition-colors cursor-pointer"
+                className="px-3 py-2 rounded-full border border-white/30 bg-white/45 backdrop-blur-md shadow-sm hover:bg-white/65 disabled:opacity-30 transition-colors cursor-pointer text-gs-700"
+                aria-label="Próxima imagem"
               >
                 <ChevronRight size={16} />
               </button>

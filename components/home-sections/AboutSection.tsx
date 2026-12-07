@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
-import { ArrowUpRight, Copy, Check } from "lucide-react";
+import { Copy, Check } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import LinkButton from "../ui/LinkButton";
 import Image from "next/image";
@@ -98,7 +98,7 @@ export function AboutPreview() {
 
             <button
               onClick={handleCopy}
-              className="isolate cursor-pointer w-full flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-1  font-geist font-light text-gs-600 shadow-xl backdrop-blur-md transition-colors hover:text-gray-900"
+              className="isolate cursor-pointer w-full flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/45 px-6 py-1.5 font-geist text-sm text-gs-700 shadow-sm backdrop-blur-md transition-colors hover:bg-white/65 hover:text-night-black"
             >
               {copied ? "copiado!" : EMAIL}
               {copied ? (

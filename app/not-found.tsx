@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowUpLeft } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 export default function NotFound() {
   return (
@@ -61,14 +61,9 @@ export default function NotFound() {
       >
         <Link
           href="/"
-          className="group inline-flex items-center gap-2 text-sm bg-gray-100 hover:bg-gray-200 transition-colors rounded-full px-6 py-3"
+          className="group inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/45 px-6 py-2.5 text-sm text-gs-700 shadow-sm backdrop-blur-md transition-colors hover:bg-white/65 hover:text-night-black"
         >
-          <motion.span
-            whileHover={{ x: -2, y: -2 }}
-            transition={{ duration: 0.2 }}
-          >
-            <ArrowUpLeft size={14} />
-          </motion.span>
+          <ArrowUpLeft size={14} className="transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
           voltar pra home
         </Link>
       </motion.div>

@@ -11,5 +11,6 @@ function useMDXComponent(code: string) {
 
 export function MdxContent({ code }: { code: string }) {
   const Component = useMDXComponent(code);
+  // eslint-disable-next-line react-hooks/static-components -- Velite compiles MDX to a function component at build time
   return <Component />;
 }

@@ -29,6 +29,13 @@ export default function SideNav() {
   const number =
     activeIndex >= 0 ? String(activeIndex + 1).padStart(2, "0") : null;
 
+  function handleHomeClick(e: React.MouseEvent<HTMLAnchorElement>) {
+    if (pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
   return (
     <>
       {/* ── Desktop: pill vertical fixa na lateral ── */}
@@ -39,14 +46,15 @@ export default function SideNav() {
         className="hidden lg:flex fixed flex-col w-24 mx-4 h-full items-center justify-center left-0 z-10"
       >
         {number && (
-          <div className="bg-gs-400/10 fixed top-38 w-fit h-30 rounded-full flex items-center justify-center pb-5 px-4.5">
-            <p className="text-xl font-semibold text-green-500">{number}</p>
+          <div className="bg-white/30 fixed top-38 w-fit h-30 rounded-full flex items-center justify-center pb-5 px-4.5 border border-white/20 backdrop-blur-sm">
+            <p className="text-xl font-semibold text-green-600">{number}</p>
           </div>
         )}
-        <div className="flex flex-col h-auto rounded-full border border-off-white/20 bg-true-white/50 shadow backdrop-blur-sm px-3 py-12 gap-16 justify-center items-center">
+        <div className="flex flex-col h-auto rounded-full border border-white/30 bg-white/45 shadow-sm backdrop-blur-md px-3 py-12 gap-16 justify-center items-center">
           <Link
             href="/"
-            className="text-true-black [writing-mode:vertical-rl] text-nowrap font-medium text-xl cursor-pointer"
+            onClick={handleHomeClick}
+            className="text-night-black [writing-mode:vertical-rl] text-nowrap font-medium text-xl cursor-pointer transition-colors hover:text-gs-700"
           >
             artur medeiros
           </Link>
@@ -64,6 +72,7 @@ export default function SideNav() {
                     href={href}
                     title={label}
                     aria-label={label}
+                    onClick={href === "/" ? handleHomeClick : undefined}
                     className={`block transition-colors ${
                       isActive
                         ? "text-green-700"
@@ -83,11 +92,12 @@ export default function SideNav() {
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className="flex lg:hidden fixed top-4 rounded-full inset-x-0 z-20 h-14 items-center justify-between mx-4 border border-white/20 bg-white/10 py-4 px-8 shadow-xl backdrop-blur-md"
+        className="flex lg:hidden fixed top-4 rounded-full inset-x-0 z-20 h-14 items-center justify-between mx-4 border border-white/30 bg-white/45 py-4 px-6 shadow-sm backdrop-blur-md"
       >
         <Link
           href="/"
-          className="text-true-black text-nowrap font-medium text-xl cursor-pointer tracking-tight"
+          onClick={handleHomeClick}
+          className="text-night-black text-nowrap font-medium text-xl cursor-pointer tracking-tight transition-colors hover:text-gs-700"
         >
           artur medeiros
         </Link>
@@ -99,6 +109,7 @@ export default function SideNav() {
                 key={href}
                 href={href}
                 aria-label={label}
+                onClick={href === "/" ? handleHomeClick : undefined}
                 className={`pr-2 ${isActive ? "text-green-700" : "text-gray-600"}`}
               >
                 <Icon size={18} strokeWidth={1.5} />

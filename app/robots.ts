@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://artur-medeiros.vercel.app/sitemap.xml",
+    sitemap: "https://www.arturmedeiros.com.br/sitemap.xml",
   };
 }

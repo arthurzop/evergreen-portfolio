@@ -21,11 +21,11 @@ export function ProjectNav({
   const hasBoth = Boolean(prev) && Boolean(next);
 
   return (
-    <div className="lg:fixed flex gap-8 mx-2 items-center inset-x-4 md:inset-x-16 2xl:inset-x-64 top-8 justify-between">
-      <nav className="flex items-center justify-between rounded-full border border-off-white/20 bg-true-white/40 shadow backdrop-blur-sm py-4 px-4 xl:px-8 w-fit divide-x divide-gs-400/50">
+    <div className={`${fixed ? "lg:fixed inset-x-4 md:inset-x-16 2xl:inset-x-64 top-8 z-20" : ""} flex gap-8 mx-2 items-center justify-between`}>
+      <nav className="flex items-center justify-between rounded-full border border-white/30 bg-white/45 shadow-sm backdrop-blur-md py-4 px-4 xl:px-8 w-fit divide-x divide-gs-300/60">
         <Link
           href={basePath}
-          className="text-sm text-gray-600 hover:text-green-700 transition-colors"
+          className="text-sm text-gs-700 hover:text-night-black transition-colors"
         >
           <span className="flex flex-row-reverse gap-2 md:flex-col md:gap-0">
             <span className="block text-xs text-gray-500 uppercase">
@@ -40,16 +40,16 @@ export function ProjectNav({
       </nav>
 
       <nav
-        className={`flex items-center rounded-full border border-off-white/20 bg-true-white/40 shadow backdrop-blur-sm py-4 px-4 md:px-8 w-fit gap-x-4 md:w-150 ${
+        className={`flex items-center rounded-full border border-white/30 bg-white/45 shadow-sm backdrop-blur-md py-4 px-4 md:px-8 w-fit gap-x-4 md:w-150 ${
           hasBoth
-            ? "justify-between divide-x divide-gs-400/50"
+            ? "justify-between divide-x divide-gs-300/60"
             : "justify-center"
         }`}
       >
         {prev && (
           <Link
             href={`${basePath}/${prev.slug}`}
-            className="flex items-center gap-2 text-sm text-gs-600 hover:text-green-700 transition-colors min-w-0 flex-1"
+            className="flex items-center gap-2 text-sm text-gs-700 hover:text-night-black transition-colors min-w-0 flex-1"
           >
             <span className="min-w-0">
               <span className="flex gap-1 items-center text-xs text-gs-500 uppercase pe-4 text-nowrap">
@@ -66,7 +66,7 @@ export function ProjectNav({
         {next && (
           <Link
             href={`${basePath}/${next.slug}`}
-            className="flex items-center justify-end gap-2 text-sm text-gs-600 hover:text-green-700 transition-colors min-w-0 flex-1 text-right"
+            className="flex items-center justify-end gap-2 text-sm text-gs-700 hover:text-night-black transition-colors min-w-0 flex-1 text-right"
           >
             <span className="min-w-0">
               <span className="flex gap-1 items-center justify-end text-xs text-gs-500 uppercase text-nowrap">

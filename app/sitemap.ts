@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { projects, writing } from "#site/content";
 
-const BASE_URL = "https://artur-medeiros.vercel.app";
+const BASE_URL = "https://www.arturmedeiros.com.br";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = ["", "/projects", "/writing", "/about", "/visuals"].map((route) => ({

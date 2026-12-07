@@ -31,7 +31,7 @@ export function Featured() {
 
   return (
     <Section id="featured">
-      <div className="flex flex-col gap-4 lg:gap-8 bg-off-white/20 backdrop-blur-lg p-8 rounded-2xl border border-gs-200">
+      <div className="flex flex-col gap-4 lg:gap-8 bg-white/35 backdrop-blur-md p-8 rounded-2xl border border-white/30 shadow-sm">
         <div className="font-bricolage flex flex-col gap-2">
           <p className="text-gs-500 uppercase tracking-wider text-sm">
             Featured:

@@ -12,10 +12,10 @@ export default function LinkButton({ text, href }: LinkButtonProps) {
   return (
     <Link
       href={href}
-      className="isolate flex md:w-fit items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-1  font-geist font-light text-gs-600 shadow-xl backdrop-blur-md transition-colors hover:text-gray-900 "
+      className="isolate flex md:w-fit items-center justify-center gap-2 rounded-full border border-white/30 bg-white/45 px-6 py-1.5 font-geist text-sm text-gs-700 shadow-sm backdrop-blur-md transition-colors hover:bg-white/65 hover:text-night-black"
     >
       {text}
-      <ArrowUpRight size={18} />
+      <ArrowUpRight size={16} />
     </Link>
   );
 }

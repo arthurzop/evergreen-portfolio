@@ -23,7 +23,7 @@ export default function ContactButton() {
       onClick={handleClick}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="isolate cursor-pointer flex items-center justify-center w-fit h-fit rounded-full bg-off-white/70 backdrop-blur-lg px-4 py-4 font-geist font-light text-sm shadow-xl overflow-hidden"
+      className="isolate cursor-pointer flex items-center justify-center w-fit h-fit rounded-full border border-white/30 bg-white/45 backdrop-blur-md px-4 py-4 font-geist text-sm text-gs-700 shadow-sm overflow-hidden transition-colors hover:bg-white/65 hover:text-night-black"
     >
       <motion.span
         initial={false}

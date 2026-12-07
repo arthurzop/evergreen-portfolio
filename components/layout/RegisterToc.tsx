@@ -9,8 +9,8 @@ export function RegisterToc({ items }: { items: TocItem[] }) {
 
   useEffect(() => {
     setItems(items);
-    return () => setItems([]); 
-  }, [items]);
+    return () => setItems([]);
+  }, [items, setItems]);
 
   return null;
 }

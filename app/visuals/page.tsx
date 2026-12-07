@@ -40,7 +40,11 @@ export default function VisualsPage() {
       </div>
 
       {openVisual && (
-        <VisualModal visual={openVisual} onClose={() => setOpenSlug(null)} />
+        <VisualModal
+          key={openVisual.slug}
+          visual={openVisual}
+          onClose={() => setOpenSlug(null)}
+        />
       )}
     </main>
   );
