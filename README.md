@@ -1,37 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Evergreen Portfolio
 
-## Getting Started
+Portfólio pessoal tratado como produto digital contínuo — um lugar onde projetos, escrita e visuais convivem como partes da mesma prática.
 
-First, run the development server:
+Em vez de refazer o site a cada “versão do ano”, a ideia aqui é manter uma base perene: a estrutura fica, o conteúdo cresce.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Live:** [arturmedeiros.com.br](https://www.arturmedeiros.com.br)
+
+## O que tem aqui
+
+- **Projects** — estudos de caso e trabalhos aplicados.
+- **Writing** — notas, pesquisas e textos sobre design além da interface.
+- **Visuals** — peças gráficas soltas (social media, email marketing, design gráfico, etc.).
+- **About** — contexto, trajetória e contato.
+
+## Stack
+
+- [Next.js](https://nextjs.org/) 16 (App Router) + React 19
+- [Velite](https://velite.js.org/) + MDX para conteúdo tipado e versionado no Git
+- [Tailwind CSS](https://tailwindcss.com/) v4 + `@tailwindcss/typography`
+- [Motion](https://motion.dev/) e [GSAP](https://gsap.com/) para microinterações/animações
+- [Lucide](https://lucide.dev/) para ícones
+- [Vercel Analytics](https://vercel.com/analytics)
+- Deploy na [Vercel](https://vercel.com/)
+
+## Estrutura do conteúdo
+
+O conteúdo fica em pastas autocontidas, com o texto e as mídias do lado:
+
+```text
+content/
+  projects/
+    nome-do-projeto/
+      index.mdx
+      images/
+  writing/
+    nome-do-artigo/
+      index.mdx
+      images/
+  visuals/
+    nome-da-peca/
+      index.mdx
+      *.png
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Os schemas são validados pelo Velite no build (`velite.config.ts`), então o conteúdo mantém formato consistente conforme o acervo cresce.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Rodando localmente
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+O projeto roda em `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+Scripts principais:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run dev      # velite (watch) + next dev
+npm run build    # velite --clean + next build
+npm run start    # serve a build de produção
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Direção
 
-## Deploy on Vercel
+Esse portfólio é um arquivo vivo. A evolução acontece por publicação — novos projetos, textos e experimentos entram sem exigir reconstrução do site.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# evergreen-portfolio
+Desenhado e desenvolvido por [Artur Medeiros](https://www.arturmedeiros.com.br).
