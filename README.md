@@ -1,16 +1,16 @@
 # Evergreen Portfolio
 
-Portfólio pessoal tratado como produto digital contínuo — um lugar onde projetos, escrita e visuais convivem como partes da mesma prática.
+Uma das decisões mais importantes desse portfólio foi tratar ele como produto contínuo, não como vitrine que eu refaço todo ano.
 
-Em vez de refazer o site a cada “versão do ano”, a ideia aqui é manter uma base perene: a estrutura fica, o conteúdo cresce.
+Em vez de montar uma “versão 2026” e aposentar ela depois, a ideia aqui é manter uma base perene: a estrutura fica, e o que cresce é o conteúdo — projetos, textos e experimentos visuais entrando no mesmo lugar.
 
-**Live:** [arturmedeiros.com.br](https://www.arturmedeiros.com.br)
+**No ar:** [arturmedeiros.com.br](https://www.arturmedeiros.com.br)
 
-## O que tem aqui
+## O que vive aqui
 
 - **Projects** — estudos de caso e trabalhos aplicados.
 - **Writing** — notas, pesquisas e textos sobre design além da interface.
-- **Visuals** — peças gráficas soltas (social media, email marketing, design gráfico, etc.).
+- **Visuals** — peças gráficas soltas: social media, email marketing, design gráfico, etc.
 - **About** — contexto, trajetória e contato.
 
 ## Stack
@@ -43,7 +43,7 @@ content/
       *.png
 ```
 
-Os schemas são validados pelo Velite no build (`velite.config.ts`), então o conteúdo mantém formato consistente conforme o acervo cresce.
+Os schemas são validados pelo Velite no build (`velite.config.ts`), o que ajuda a manter o formato consistente conforme o acervo cresce.
 
 ## Rodando localmente
 
@@ -64,7 +64,7 @@ npm run start    # serve a build de produção
 
 ## Direção
 
-Esse portfólio é um arquivo vivo. A evolução acontece por publicação — novos projetos, textos e experimentos entram sem exigir reconstrução do site.
+No fim, esse portfólio é menos sobre “mostrar trabalhos” e mais sobre manter um arquivo vivo do que eu estou pensando, estudando e construindo.
 
 ---
 
