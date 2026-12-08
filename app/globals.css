@@ -53,3 +53,21 @@ html {
 .article-columns img {
   break-inside: avoid;
 }
+
+/* Hex color swatch (MDX) */
+.hex-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+
+.hex-swatch__dot {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}

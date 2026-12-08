@@ -1,6 +1,7 @@
 import { defineConfig, s } from "velite";
 import GithubSlugger from "github-slugger";
 import rehypeSlug from "rehype-slug";
+import { rehypeColorSwatch } from "./lib/rehype-color-swatch";
 
 function extractToc(raw: string) {
   const slugger = new GithubSlugger();
@@ -80,6 +81,6 @@ export default defineConfig({
     },
   },
   mdx: {
-    rehypePlugins: [rehypeSlug],
+    rehypePlugins: [rehypeSlug, rehypeColorSwatch],
   },
 });
