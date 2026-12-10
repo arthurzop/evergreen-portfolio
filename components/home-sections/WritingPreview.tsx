@@ -29,7 +29,7 @@ export function WritingPreview() {
   return (
     <Section id="writing" className="justify-between bg-off-white/50">
       <div className="font-bricolage flex flex-col gap-2">
-        <h2 className="text-6xl font-bold capitalize">/escrita</h2>
+        <h2 className="text-4xl md:text-6xl font-bold capitalize">/escrita</h2>
         <p className="text-gs-400 hover:text-gs-600 flex items-center gap-2 w-fit">
           <span>↳</span> ensaios, pesquisas e reflexões sobre design para além
           da interface.

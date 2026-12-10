@@ -21,11 +21,11 @@ const bricolage = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.arturmedeiros.com.br"),
-  title: "Artur Medeiros — UI & Product Designer",
+  title: "Artur Medeiros - UI & Product Designer",
   description:
     "UI & Product Designer de São Paulo. Um arquivo evergreen de projetos, escritos e experimentos.",
   openGraph: {
-    title: "Artur Medeiros — UI & Product Designer",
+    title: "Artur Medeiros - UI & Product Designer",
     description:
       "UI & Product Designer baseado em São Paulo. Um arquivo evergreen de projetos, escritos e experimentos.",
     url: "https://www.arturmedeiros.com.br",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Artur Medeiros — UI & Product Designer",
+    title: "Artur Medeiros - UI & Product Designer",
     description:
       "UI & Product Designer baseado em São Paulo. Um arquivo evergreen de projetos, escritos e experimentos.",
   },

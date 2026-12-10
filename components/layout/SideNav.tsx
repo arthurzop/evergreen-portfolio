@@ -54,7 +54,7 @@ export default function SideNav() {
           <Link
             href="/"
             onClick={handleHomeClick}
-            className="text-night-black [writing-mode:vertical-rl] text-nowrap font-semibold text-xl cursor-pointer transition-colors hover:text-gs-700 "
+            className="text-night-black [writing-mode:vertical-rl] text-nowrap font-semibold text-xl cursor-pointer transition-colors hover:text-gs-700"
           >
             artur medeiros
           </Link>
@@ -97,7 +97,7 @@ export default function SideNav() {
         <Link
           href="/"
           onClick={handleHomeClick}
-          className="text-night-black text-nowrap font-medium text-xl cursor-pointer tracking-tight transition-colors hover:text-gs-700"
+          className="text-night-black text-nowrap font-semibold text-xl cursor-pointer tracking-tight transition-colors hover:text-gs-700"
         >
           artur medeiros
         </Link>

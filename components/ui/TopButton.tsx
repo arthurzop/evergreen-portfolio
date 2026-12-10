@@ -44,7 +44,7 @@ export default function TopButton() {
               marginRight: hovered ? 8 : 0,
             }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="inline-block overflow-hidden whitespace-nowrap"
+            className="inline-block overflow-hidden text-nowrap"
           >
             voltar ao topo
           </motion.span>

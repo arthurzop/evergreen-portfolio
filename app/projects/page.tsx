@@ -34,7 +34,7 @@ export default function ProjectsIndexPage() {
         <BackLink href="/" label="home" />
       </div>
       <div className="font-bricolage flex flex-col gap-2">
-        <h1 className="text-6xl font-bold capitalize">/projetos</h1>
+        <h1 className="text-4xl md:text-6xl font-bold capitalize">/projetos</h1>
 
         <p className="text-gs-400 flex items-center gap-2 w-fit">
           <span>↳</span>
@@ -55,7 +55,7 @@ export default function ProjectsIndexPage() {
                 src={project.cover.src}
                 alt={project.title}
                 fill
-                className="object-cover transition-transform group-hover:scale-[1.03]"
+                className="object-cover transition-transform group-hover:scale-[1.02]"
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               />
             </div>

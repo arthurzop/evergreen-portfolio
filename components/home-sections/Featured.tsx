@@ -31,12 +31,12 @@ export function Featured() {
 
   return (
     <Section id="featured">
-      <div className="flex flex-col gap-4 lg:gap-8 bg-white/35 backdrop-blur-md p-8 rounded-2xl border border-white/30 shadow-sm">
+      <div className="flex flex-col gap-4 lg:gap-8 bg-white/35 backdrop-blur-md p-5 md:p-8 rounded-2xl border border-white/30 shadow-sm">
         <div className="font-bricolage flex flex-col gap-2">
           <p className="text-gs-500 uppercase tracking-wider text-sm">
             Featured:
           </p>
-          <h2 className="text-6xl font-bold capitalize">the thirteen</h2>
+          <h2 className="text-4xl md:text-6xl font-bold capitalize">the thirteen</h2>
           <p className="text-gs-400 hover:text-gs-600 flex items-center gap-2 w-fit">
             <span>↳</span> um arquivo visual curado para referências de design.
           </p>
@@ -52,7 +52,7 @@ export function Featured() {
           <Image
             alt="Cover for Featured Project"
             src={cover}
-            className="aspect-video w-auto bg-neutral-900 rounded-xl"
+            className="aspect-video w-full h-auto bg-neutral-900 rounded-xl"
           />
 
           <div className="flex flex-col gap-6 h-full justify-between">

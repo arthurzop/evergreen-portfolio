@@ -14,7 +14,7 @@ export function ProjectHeader({ project }: { project: Project }) {
     <header className="flex flex-col gap-6 py-2">
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="font-bricolage text-5xl font-bold">
+          <h1 className="font-bricolage text-4xl md:text-5xl font-bold">
             /{project.title}
           </h1>
         </div>

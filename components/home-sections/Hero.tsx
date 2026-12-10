@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { motion } from "motion/react";
 import { Section } from "@/components/layout/Section";
 import Link from "next/link";
@@ -42,14 +42,14 @@ export function Hero() {
           abordagens e registrando o processo.
         </p>
       </motion.div>
-      <div className="flex flex-col gap-4 absolute bottom-2 left-1/2 -translate-x-1/2 items-center font-bricolage">
+      <div className="mt-4 flex flex-col gap-4 items-center font-bricolage md:absolute md:bottom-2 md:left-1/2 md:mt-0 md:-translate-x-1/2">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
           className="text-center text-gs-700 md:mt-10"
         >
-          @ são paulo — brasil <br />
+          @ são paulo, brasil <br />
           <Link
             href={easter_egg}
             target="_blank"
@@ -59,7 +59,7 @@ export function Hero() {
           </Link>
         </motion.p>
       </div>
-      <div className="absolute bottom-4 md:bottom-10 right-4 md:right-10">
+      <div className="mt-2 md:absolute md:bottom-10 md:right-10 md:mt-0">
         <ContactButton />
       </div>
     </Section>

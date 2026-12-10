@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
 import { Copy, Check } from "lucide-react";
@@ -32,7 +32,7 @@ export function AboutPreview() {
   return (
     <Section id="about" className="bg-off-white/50 items-center">
       <div className="font-bricolage flex flex-col gap-2 w-full">
-        <h2 className="text-6xl font-bold capitalize">/sobre mim</h2>
+        <h2 className="text-4xl md:text-6xl font-bold capitalize">/sobre mim</h2>
         <p className="text-gs-400 hover:text-gs-600 flex items-center gap-2 w-fit">
           <span>↳</span> um UI &amp; Product Designer baseado em São Paulo,
           Brasil.
@@ -46,13 +46,13 @@ export function AboutPreview() {
         transition={{ duration: 0.7, ease: "easeOut" }}
         className="flex flex-col xl:flex-row justify-between w-full gap-12"
       >
-        <div className="relative aspect-video w-full h-full rounded-xl overflow-hidden">
+        <div className="relative aspect-video w-full rounded-xl overflow-hidden">
           <Image
             src={artur}
             alt="me :)"
             fill
             className="object-cover"
-            sizes=""
+            sizes="(min-width: 1280px) 40vw, 100vw"
           />
         </div>
 
@@ -79,7 +79,7 @@ export function AboutPreview() {
               prática contínua de pesquisa, experimentação e documentação. Gosto
               de explorar referências, testar ideias e registrar o que descubro
               ao longo do processo. É por isso que este portfólio reúne
-              projetose e textos, funcionando também como um arquivo em
+              projetos e textos, funcionando também como um arquivo em
               constante evolução do que estou pensando, estudando e construindo.
             </p>
           </div>

@@ -38,7 +38,7 @@ export default function WritingIndexPage() {
         <BackLink href="/" label="home" />
       </div>
       <div className="font-bricolage flex flex-col gap-2">
-        <h1 className="text-6xl font-bold capitalize">/Escrita</h1>
+        <h1 className="text-4xl md:text-6xl font-bold capitalize">/escrita</h1>
         <p className="text-gs-400 flex items-center gap-2 w-fit">
           <span>↳</span> ensaios, pesquisas e reflexões sobre design para além
           da interface.
@@ -50,23 +50,23 @@ export default function WritingIndexPage() {
           <Link
             key={article.slug}
             href={`/writing/${article.slug}`}
-            className="group flex gap-6 items-center"
+            className="group flex flex-col lg:flex-row gap-6 items-start lg:items-center"
           >
-            <div className="relative aspect-video w-64 shrink-0 rounded-xl overflow-hidden">
+            <div className="relative aspect-video w-full lg:w-64 shrink-0 rounded-xl overflow-hidden">
               <Image
                 src={article.cover.src}
                 alt={article.title}
                 fill
                 className="object-cover transition-transform group-hover:scale-[1.02]"
-                sizes="256px"
+                sizes="(min-width: 1024px) 256px, 100vw"
               />
             </div>
-            <div className="flex flex-col gap-1 flex-1">
-              <div className="flex items-baseline justify-between">
+            <div className="flex flex-col gap-1 flex-1 w-full">
+              <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between">
                 <h3 className="font-semibold text-2xl font-bricolage">
                   {article.title}
                 </h3>
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-gray-400 shrink-0">
                   {new Date(article.date).toLocaleDateString("pt-BR", {
                     day: "2-digit",
                     month: "short",
@@ -79,7 +79,7 @@ export default function WritingIndexPage() {
                 {article.description}
               </p>
               <span className="inline-flex items-center gap-1 text-sm mt-2 text-gray-700 group-hover:text-green-700 transition-colors w-fit">
-                view <ArrowUpRight size={14} />
+                ver <ArrowUpRight size={14} />
               </span>
             </div>
           </Link>

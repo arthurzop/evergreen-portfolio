@@ -22,14 +22,13 @@ export function ProjectNav({
 
   return (
     <div className={`${fixed ? "lg:fixed inset-x-4 md:inset-x-16 2xl:inset-x-64 top-8 z-20" : ""} flex gap-8 mx-2 items-center justify-between`}>
-      <nav className="flex items-center justify-between rounded-full border border-white/30 bg-white/45 shadow-sm backdrop-blur-md py-3
-       px-4 xl:px-8 w-fit divide-x divide-gs-300/60">
+      <nav className="flex items-center justify-between rounded-full border border-white/30 bg-white/45 shadow-sm backdrop-blur-md py-3 px-4 xl:px-8 w-fit divide-x divide-gs-300/60">
         <Link
           href={basePath}
           className="text-sm text-gs-700 hover:text-night-black transition-colors"
         >
           <span className="flex flex-row-reverse gap-2 md:flex-col md:gap-0">
-            <span className="block text-xs text-gray-500 uppercase">
+            <span className="block text-xs text-gs-500 uppercase">
               Voltar
             </span>
             <span className="flex items-center gap-1">

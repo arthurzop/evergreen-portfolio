@@ -56,23 +56,23 @@ export function VisualModal({
       </button>
 
       <div
-        className="flex flex-col items-center justify-between gap-5 py-4  w-full max-h-full min-h-[60vh] lg:h-full max-w-6xl rounded-xl border border-off-white/20 bg-true-white/50 shadow backdrop-blur-sm overflow-y-hidden"
+        className="flex w-full max-w-6xl flex-col gap-4 overflow-y-auto rounded-xl border border-off-white/20 bg-true-white/50 py-4 shadow backdrop-blur-sm h-[82dvh] lg:overflow-y-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex flex-row items-center flex-1">
-          <div className="flex flex-col items-center gap-4 justify-center px-4 pt-6 lg:px-0 lg:pt-0 lg:h-full">
+        <div className="flex min-h-0 w-full flex-1 flex-col items-center lg:flex-row">
+          <div className="flex min-h-0 w-full flex-1 items-center justify-center px-4 pt-4 lg:h-full lg:px-6 lg:pt-0">
             <Image
               key={current.src}
               src={current.src}
               alt={visual.title}
               width={current.width}
               height={current.height}
-              className="max-w-full max-h-[42vh] lg:max-w-[90%] lg:max-h-[85vh] w-auto h-auto object-contain rounded-lg shadow-2xl"
+              className="h-auto max-h-full w-auto max-w-full rounded-lg object-contain shadow-2xl"
               priority
             />
           </div>
 
-          <div className="flex flex-col gap-6 p-6 pt-2 text-center lg:p-8 lg:ps-2 lg:text-left">
+          <div className="flex w-full flex-col gap-6 p-6 pt-2 text-center lg:w-72 lg:shrink-0 lg:p-8 lg:ps-2 lg:text-left">
             <div>
               <h2 className="font-bricolage text-xl font-semibold">
                 {visual.title}
@@ -99,7 +99,7 @@ export function VisualModal({
         </div>
 
         {hasCarousel && (
-          <div className="flex items-center gap-4">
+          <div className="flex items-center justify-center gap-4 px-4">
             <button
               onClick={() => setImgIndex((i) => Math.max(0, i - 1))}
               disabled={imgIndex === 0}

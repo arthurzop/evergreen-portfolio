@@ -31,7 +31,7 @@ export default function VisualsPage() {
         <BackLink href="/" label="home" />
       </div>
       <div className="font-bricolage flex flex-col gap-2">
-        <h1 className="text-6xl font-bold capitalize">/visuals</h1>
+        <h1 className="text-4xl md:text-6xl font-bold capitalize">/visuals</h1>
         <p className="text-gs-400 flex items-center gap-2 w-fit">
           <span>↳</span> peças gráficas soltas: social media, email marketing,
           design gráfico, etc.
