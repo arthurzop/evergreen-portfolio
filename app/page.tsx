@@ -17,9 +17,42 @@ const homeToc = [
   { id: "about", label: "Sobre Mim" },
 ];
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "Artur Medeiros",
+      url: "https://www.arturmedeiros.com.br",
+      description:
+        "UI & Product Designer de São Paulo. Um arquivo evergreen de projetos, escritos e experimentos.",
+      inLanguage: "pt-BR",
+      author: { "@id": "https://www.arturmedeiros.com.br/#person" },
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.arturmedeiros.com.br/#person",
+      name: "Artur Medeiros",
+      url: "https://www.arturmedeiros.com.br",
+      jobTitle: "UI & Product Designer",
+      homeLocation: { "@type": "Place", name: "São Paulo, Brasil" },
+      sameAs: [
+        "https://linkedin.com/in/arthurzop",
+        "https://substack.com/@arthurzop",
+        "https://github.com/arthurzop",
+        "https://instagram.com/arthurzop",
+      ],
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <RegisterToc items={homeToc} />
       <SpyNav />
       <Hero />

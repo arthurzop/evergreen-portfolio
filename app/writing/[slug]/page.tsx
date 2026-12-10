@@ -65,8 +65,27 @@ export default async function ArticlePage({
   const next = writing[index + 1];
   const toc = article.toc.map((h) => ({ id: h.id, label: h.label }));
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.description,
+    datePublished: article.date,
+    author: {
+      "@type": "Person",
+      name: "Artur Medeiros",
+      url: "https://www.arturmedeiros.com.br",
+    },
+    image: `https://www.arturmedeiros.com.br${article.cover.src}`,
+    mainEntityOfPage: `https://www.arturmedeiros.com.br/writing/${article.slug}`,
+  };
+
   return (
     <article className="px-4 md:px-24 2xl:px-64 py-32 flex flex-col gap-16 font-geist mx-auto w-full bg-off-white/50">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <SpyNav />
       <RegisterToc items={toc} />
       <ArticleHeader article={article} />
