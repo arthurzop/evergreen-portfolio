@@ -22,7 +22,8 @@ export function ProjectNav({
 
   return (
     <div className={`${fixed ? "lg:fixed inset-x-4 md:inset-x-16 2xl:inset-x-64 top-8 z-20" : ""} flex gap-8 mx-2 items-center justify-between`}>
-      <nav className="flex items-center justify-between rounded-full border border-white/30 bg-white/45 shadow-sm backdrop-blur-md py-4 px-4 xl:px-8 w-fit divide-x divide-gs-300/60">
+      <nav className="flex items-center justify-between rounded-full border border-white/30 bg-white/45 shadow-sm backdrop-blur-md py-3
+       px-4 xl:px-8 w-fit divide-x divide-gs-300/60">
         <Link
           href={basePath}
           className="text-sm text-gs-700 hover:text-night-black transition-colors"
@@ -40,7 +41,7 @@ export function ProjectNav({
       </nav>
 
       <nav
-        className={`flex items-center rounded-full border border-white/30 bg-white/45 shadow-sm backdrop-blur-md py-4 px-4 md:px-8 w-fit gap-x-4 md:w-150 ${
+        className={`flex items-center rounded-full border border-white/30 bg-white/45 shadow-sm backdrop-blur-md py-3 px-4 md:px-8 w-fit gap-x-4 md:w-150 ${
           hasBoth
             ? "justify-between divide-x divide-gs-300/60"
             : "justify-center"

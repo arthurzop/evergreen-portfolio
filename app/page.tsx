@@ -1,6 +1,7 @@
 "use client";
 import SpyNav from "@/components/layout/SpyNav";
 import { RegisterToc } from "@/components/layout/RegisterToc";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { Hero } from "@/components/home-sections/Hero";
 import { Featured } from "@/components/home-sections/Featured";
 import { ProjectsPreview } from "@/components/home-sections/ProjectsPreview";
@@ -54,6 +55,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <RegisterToc items={homeToc} />
+      <ScrollProgress />
       <SpyNav />
       <Hero />
       <Featured />

@@ -4,14 +4,12 @@ import { projects, writing } from "#site/content";
 const BASE_URL = "https://www.arturmedeiros.com.br";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/projects", "/writing", "/about", "/visuals"].map((route) => ({
+  const staticRoutes = ["", "/projects", "/writing", "/visuals"].map((route) => ({
     url: `${BASE_URL}${route}`,
-    lastModified: new Date(),
   }));
 
   const projectRoutes = projects.map((p) => ({
     url: `${BASE_URL}/projects/${p.slug}`,
-    lastModified: new Date(),
   }));
 
   const writingRoutes = writing.map((a) => ({
