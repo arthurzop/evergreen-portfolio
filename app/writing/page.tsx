@@ -1,7 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import type { Metadata } from "next";
 import { writing } from "#site/content";
+
+export const metadata: Metadata = {
+  title: "Escrita — Artur Medeiros",
+  description:
+    "Ensaios, pesquisas e reflexões sobre design para além da interface.",
+  alternates: {
+    canonical: "/writing",
+  },
+  openGraph: {
+    title: "Escrita — Artur Medeiros",
+    description:
+      "Ensaios, pesquisas e reflexões sobre design para além da interface.",
+    url: "/writing",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Escrita — Artur Medeiros",
+    description:
+      "Ensaios, pesquisas e reflexões sobre design para além da interface.",
+  },
+};
 
 export default function WritingIndexPage() {
   const articles = [...writing].sort(

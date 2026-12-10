@@ -1,7 +1,30 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import type { Metadata } from "next";
 import { projects } from "#site/content";
+
+export const metadata: Metadata = {
+  title: "Projetos — Artur Medeiros",
+  description:
+    "Uma coleção de produtos, identidades e experiências digitais construídas a partir de pesquisa, sistemas e execução cuidadosa.",
+  alternates: {
+    canonical: "/projects",
+  },
+  openGraph: {
+    title: "Projetos — Artur Medeiros",
+    description:
+      "Uma coleção de produtos, identidades e experiências digitais construídas a partir de pesquisa, sistemas e execução cuidadosa.",
+    url: "/projects",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Projetos — Artur Medeiros",
+    description:
+      "Uma coleção de produtos, identidades e experiências digitais construídas a partir de pesquisa, sistemas e execução cuidadosa.",
+  },
+};
 
 export default function ProjectsIndexPage() {
   return (
