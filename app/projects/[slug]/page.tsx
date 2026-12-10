@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { projects } from "#site/content";
 import { RegisterToc } from "@/components/layout/RegisterToc";
 import { MdxContent } from "@/components/project/MdxContent";
@@ -9,6 +10,44 @@ import SpyNav from "@/components/layout/SpyNav";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) return {};
+
+  return {
+    title: `${project.title} — Artur Medeiros`,
+    description: project.description,
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
+    openGraph: {
+      title: project.title,
+      description: project.description,
+      url: `/projects/${project.slug}`,
+      type: "article",
+      images: [
+        {
+          url: project.cover.src,
+          width: project.cover.width,
+          height: project.cover.height,
+          alt: project.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.description,
+      images: [project.cover.src],
+    },
+  };
 }
 
 export default async function ProjectPage({

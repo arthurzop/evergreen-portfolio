@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { writing } from "#site/content";
 import { RegisterToc } from "@/components/layout/RegisterToc";
 import { MdxContent } from "@/components/project/MdxContent";
@@ -8,6 +9,46 @@ import SpyNav from "@/components/layout/SpyNav";
 
 export function generateStaticParams() {
   return writing.map((a) => ({ slug: a.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const article = writing.find((a) => a.slug === slug);
+  if (!article) return {};
+
+  return {
+    title: `${article.title} — Artur Medeiros`,
+    description: article.description,
+    alternates: {
+      canonical: `/writing/${article.slug}`,
+    },
+    openGraph: {
+      title: article.title,
+      description: article.description,
+      url: `/writing/${article.slug}`,
+      type: "article",
+      publishedTime: article.date,
+      authors: ["Artur Medeiros"],
+      images: [
+        {
+          url: article.cover.src,
+          width: article.cover.width,
+          height: article.cover.height,
+          alt: article.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.description,
+      images: [article.cover.src],
+    },
+  };
 }
 
 export default async function ArticlePage({
