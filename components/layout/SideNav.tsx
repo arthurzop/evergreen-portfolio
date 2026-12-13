@@ -92,7 +92,7 @@ export default function SideNav() {
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className="flex lg:hidden fixed top-4 rounded-full inset-x-0 z-20 h-14 items-center justify-between mx-4 border border-white/30 bg-white/45 py-4 px-6 shadow-sm backdrop-blur-md"
+        className="flex lg:hidden fixed top-4 rounded-full inset-x-0 md:inset-x-18 z-20 h-14 items-center justify-between mx-4 border border-white/30 bg-white/45 py-4 px-6 shadow-sm backdrop-blur-md"
       >
         <Link
           href="/"
