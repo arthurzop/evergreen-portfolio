@@ -73,12 +73,9 @@ export function FullMenu({
           animate={{ clipPath: "circle(150% at 100% 0%)" }}
           exit={{ clipPath: "circle(0px at 100% 0%)" }}
           transition={{ duration: 0.7, ease: "easeInOut" }}
-          className="fixed inset-0 z-50 flex flex-col bg-off-white/90 backdrop-blur-2xl"
+          className="fixed inset-0 z-50 flex flex-col bg-off-white"
         >
-          <div className="flex items-center justify-between px-6 py-6 md:px-24">
-            <span className="font-bricolage text-sm uppercase tracking-widest text-gs-500">
-              artur medeiros
-            </span>
+          <div className="flex items-center justify-end px-6 py-6 md:px-24">
             <button
               onClick={onClose}
               aria-label="Fechar menu"
