@@ -1,9 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useCallback, useState } from "react";
 import { motion, type Variants } from "motion/react";
 import * as L from "lucide-react";
 import { useToc } from "@/lib/toc-context";
+import { FullMenu } from "@/components/layout/FullMenu";
 
 const navItems = [
   { href: "/", icon: L.Home, label: "Home" },
@@ -28,6 +30,8 @@ export default function SideNav() {
   const activeIndex = items.findIndex((i) => i.id === activeId);
   const number =
     activeIndex >= 0 ? String(activeIndex + 1).padStart(2, "0") : null;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   function handleHomeClick(e: React.MouseEvent<HTMLAnchorElement>) {
     if (pathname === "/") {
@@ -101,23 +105,16 @@ export default function SideNav() {
         >
           artur medeiros
         </Link>
-        <nav className="flex items-center gap-2 divide-x divide-gray-300/70">
-          {navItems.map(({ href, icon: Icon, label }) => {
-            const isActive = pathname === href;
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-label={label}
-                onClick={href === "/" ? handleHomeClick : undefined}
-                className={`pr-2 ${isActive ? "text-green-700" : "text-gray-600"}`}
-              >
-                <Icon size={18} strokeWidth={1.5} />
-              </Link>
-            );
-          })}
-        </nav>
+        <button
+          onClick={() => setMenuOpen(true)}
+          aria-label="Abrir menu"
+          className="cursor-pointer text-gray-600 transition-colors hover:text-green-700"
+        >
+          <L.Menu size={20} strokeWidth={1.5} />
+        </button>
       </motion.div>
+
+      <FullMenu open={menuOpen} onClose={closeMenu} />
     </>
   );
 }

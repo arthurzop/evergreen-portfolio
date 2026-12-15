@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function VisualsPage() {
   return (
-    <main className="px-4 md:px-24 2xl:px-64 pt-32 pb-16 flex flex-col gap-12 font-geist bg-off-white/50 min-h-screen">
+    <main className="px-4 md:px-24 2xl:px-64 pt-16 pb-16 flex flex-col gap-12 font-geist bg-off-white/50 min-h-screen">
       <div className="lg:fixed inset-x-4 md:inset-x-16 2xl:inset-x-64 top-8 z-20 mx-2">
         <BackLink href="/" label="home" />
       </div>

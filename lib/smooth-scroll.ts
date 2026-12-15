@@ -8,6 +8,12 @@ export function setLenis(instance: Lenis | null) {
   lenisInstance = instance;
 }
 
+export function setSmoothScrollLocked(locked: boolean) {
+  if (!lenisInstance) return;
+  if (locked) lenisInstance.stop();
+  else lenisInstance.start();
+}
+
 export function scrollToSection(id: string) {
   const element = document.getElementById(id);
   if (!element) return;
