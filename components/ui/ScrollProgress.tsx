@@ -16,7 +16,7 @@ export function ScrollProgress() {
       className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.75 bg-green-900/10"
     >
       <motion.div
-        className="h-full w-full origin-left bg-green-700/20"
+        className="h-full w-full origin-left bg-green-700/60"
         style={{ scaleX }}
       />
     </div>

@@ -32,12 +32,15 @@ export function VisualsPreview() {
 
   return (
     <Section id="visuals" className="justify-between bg-off-white/50">
-      <div className="font-bricolage flex flex-col gap-2">
-        <h2 className="text-4xl md:text-6xl font-bold capitalize">/visuals</h2>
-        <p className="text-gs-400 hover:text-gs-600 flex items-center gap-2 w-fit">
-          <span>↳</span> peças gráficas soltas: social media, email marketing,
-          design gráfico, etc.
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="font-bricolage flex flex-col gap-2">
+          <h2 className="text-4xl md:text-6xl font-bold capitalize">/visuals</h2>
+          <p className="text-gs-400 hover:text-gs-600 flex items-center gap-2 w-fit">
+            <span>↳</span> peças gráficas soltas: social media, email marketing,
+            design gráfico, etc.
+          </p>
+        </div>
+        <LinkButton text="ver todos os visuais" href="/visuals" />
       </div>
 
       <motion.div
@@ -65,10 +68,6 @@ export function VisualsPreview() {
           </motion.button>
         ))}
       </motion.div>
-
-      <div className="flex items-center justify-end">
-        <LinkButton text="ver todos os visuais" href="/visuals" />
-      </div>
 
       {openVisual && (
         <VisualModal

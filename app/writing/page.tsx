@@ -64,7 +64,7 @@ export default function WritingIndexPage() {
                 <h3 className="font-semibold text-2xl font-bricolage">
                   {article.title}
                 </h3>
-                <span className="text-xs text-gray-400 shrink-0">
+                <span className="text-xs text-gs-600 shrink-0">
                   {new Date(article.date).toLocaleDateString("pt-BR", {
                     day: "2-digit",
                     month: "short",
@@ -73,7 +73,7 @@ export default function WritingIndexPage() {
                   })}
                 </span>
               </div>
-              <p className="text-sm text-gray-500 max-w-xl">
+              <p className="text-sm text-gs-600 max-w-xl">
                 {article.description}
               </p>
               <span className="inline-flex items-center gap-1 text-sm mt-2 text-gray-700 group-hover:text-green-700 transition-colors w-fit">

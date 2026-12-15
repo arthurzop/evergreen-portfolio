@@ -21,20 +21,24 @@ const card: Variants = {
 export function ProjectsPreview() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-15%" });
-  const featured = featuredProjects.slice(0, 3);
+
+  const projects = featuredProjects.slice(0, 3);
 
   return (
     <Section
       id="projects"
-      className="justify-between bg-linear-to-b to-off-white/50"
+      className="justify-center bg-linear-to-b to-off-white/50"
     >
-      <div className="font-bricolage flex flex-col gap-2">
-        <h2 className="text-4xl md:text-6xl font-bold capitalize">/projetos</h2>
-        <p className="text-gs-400 hover:text-gs-600 flex items-center gap-2 w-fit">
-          <span>↳</span> uma coleção de produtos, identidades e experiências
-          digitais construídas a partir de pesquisa, sistemas e execução
-          cuidadosa.
-        </p>
+      <div className="flex flex-wrap items-center justify-between">
+        <div className="font-bricolage flex flex-col gap-2">
+          <h2 className="text-4xl md:text-6xl font-bold capitalize">/projetos</h2>
+          <p className="text-gs-400 hover:text-gs-600 flex items-center gap-2 w-fit">
+            <span>↳</span> uma coleção de produtos, identidades e experiências
+            digitais construídas a partir de pesquisa, sistemas e execução
+            cuidadosa.
+          </p>
+        </div>
+        <LinkButton text="ver todos os projetos" href="/projects" />
       </div>
 
       <motion.div
@@ -42,39 +46,39 @@ export function ProjectsPreview() {
         variants={container}
         initial="hidden"
         animate={isInView ? "show" : "hidden"}
-        className="flex flex-col gap-8 xl:grid grid-cols-3"
+        className="grid gap-4 md:grid-cols-3"
       >
-        {featured.map((project) => (
-          <motion.div key={project.slug} variants={card}>
-            <Link href={`/projects/${project.slug}`} className="group block">
-              <div className="relative aspect-video rounded-xl overflow-hidden mb-4">
+        {projects.map((project) => (
+          <motion.article key={project.slug} variants={card}>
+            <Link
+              href={`/projects/${project.slug}`}
+              className="group flex h-full flex-col gap-4"
+            >
+              <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl bg-white/40">
                 <Image
                   src={project.cover.src}
                   alt={project.title}
                   fill
-                  className="object-cover transition-transform group-hover:scale-[1.01]"
-                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  sizes="(min-width: 768px) 33vw, 100vw"
                 />
-              </div>
-              <div className="flex flex-col justify-between items-end">
-                <div className="flex flex-col">
-                  <h3 className="font-semibold text-2xl font-bricolage capitalize">
+                <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-night-black/80 to-transparent p-5 pt-16">
+                  <h3 className="font-bricolage text-2xl font-bold text-off-white">
                     {project.title}
                   </h3>
-                  <p className="text-sm text-gray-500">{project.description}</p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-sm mt-2 text-gray-700 group-hover:text-green-700 transition-colors w-fit text-nowrap">
-                  ver projeto <ArrowUpRight size={14} />
-                </span>
               </div>
+              <p className="text-sm text-gs-600 line-clamp-3">
+                {project.description}
+              </p>
+              <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium text-night-black transition-colors group-hover:text-green-700 w-full justify-end">
+                ver projeto
+                <ArrowUpRight size={14} />
+              </span>
             </Link>
-          </motion.div>
+          </motion.article>
         ))}
       </motion.div>
-
-      <div className="flex items-center justify-end">
-        <LinkButton text="ver todos os projetos" href="/projects"></LinkButton>
-      </div>
     </Section>
   );
 }
