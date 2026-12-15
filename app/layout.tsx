@@ -1,6 +1,7 @@
 import SideNav from "@/components/layout/SideNav";
 import Footer from "@/components/home-sections/Footer";
 import TopButton from "@/components/ui/TopButton";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import type { Metadata } from "next";
 import { Geist, Bricolage_Grotesque } from "next/font/google";
 import { TocProvider } from "@/lib/toc-context";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           className="fixed -z-10 inset-0 opacity-60"
         />
         <MotionConfig reducedMotion="user">
+          <SmoothScroll />
           <TocProvider>
             <SideNav />
             {children}

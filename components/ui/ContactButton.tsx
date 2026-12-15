@@ -3,6 +3,7 @@ import { useState } from "react";
 import * as L from "lucide-react";
 import Link from "next/link";
 import { motion } from "motion/react";
+import { scrollToSection } from "@/lib/smooth-scroll";
 
 
 
@@ -13,7 +14,7 @@ export default function ContactButton() {
     const isHome = window.location.pathname === "/";
     if (isHome) {
       e.preventDefault();
-      document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+      scrollToSection("about");
     }
   }
 

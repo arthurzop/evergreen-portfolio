@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { useToc } from "@/lib/toc-context";
+import { scrollToSection } from "@/lib/smooth-scroll";
 
 const LABEL_VISIBLE_MS = 1000;
 
@@ -25,7 +26,7 @@ export default function SpyNav() {
   if (!items.length) return null;
 
   function scrollTo(id: string) {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    scrollToSection(id);
   }
 
   return (
