@@ -7,7 +7,7 @@ import { MdxContent } from "@/components/project/MdxContent";
 import { ProjectHeader } from "@/components/project/ProjectHeader";
 import { ProjectLinksBar } from "@/components/project/ProjectLinkBar";
 import { ProjectNav } from "@/components/project/ProjectNav";
-import SpyNav from "@/components/layout/SpyNav";
+import { SpyNav } from "@/components/layout/SpyNav";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -78,7 +78,7 @@ export default async function ProjectPage({
       />
       <div className="flex flex-col px-4 rounded-2xl gap-2">
         <ProjectHeader project={project} />
-        <div className="article prose prose-neutral max-w-none prose-h2:font-bricolage prose-h2:text-3xl prose-h2:font-bold prose-h2:mt-16 prose-h2:mb-4 prose-h3:font-bricolage prose-h3:text-xl prose-h3:font-semibold prose-h3:mt-8 prose-p:text-gray-600 prose-p:leading-relaxed prose-strong:text-black text-justify prose-img:mx-auto prose-img:max-w-full prose-img:h-auto prose-img:w-auto">
+        <div className="article prose prose-neutral max-w-none prose-h2:font-bricolage prose-h2:text-3xl prose-h2:font-bold prose-h2:mt-16 prose-h2:mb-4 prose-h3:font-bricolage prose-h3:text-xl prose-h3:font-semibold prose-h3:mt-8 prose-p:text-gs-600 prose-p:leading-relaxed prose-strong:text-black text-justify prose-img:mx-auto prose-img:max-w-full prose-img:h-auto prose-img:w-auto">
           <MdxContent code={project.body} />
         </div>
         <ProjectLinksBar links={project.links} />

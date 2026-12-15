@@ -24,7 +24,7 @@ slug: "${project.slug}"
 title: "${project.title}"
 client: "${project.client}"
 category: ${yamlList(project.category)}
-type: "Client Work" # TODO: troca pra "Personal Project" se for o caso
+type: "Trabalho para cliente"
 year: "${project.year}"
 cover: "${project.cover}"
 images: ${yamlList(project.images)}

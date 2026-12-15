@@ -66,12 +66,12 @@ export default function ProjectsIndexPage() {
                   {project.title}
                 </h3>
 
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-gs-500">
                   {project.category.join(" · ")}
                 </p>
               </div>
 
-              <span className="inline-flex items-center gap-1 text-sm text-gray-700 group-hover:text-green-700 transition-colors">
+              <span className="inline-flex items-center gap-1 text-sm text-gs-700 group-hover:text-green-700 transition-colors">
                 ver <ArrowUpRight size={14} />
               </span>
             </div>

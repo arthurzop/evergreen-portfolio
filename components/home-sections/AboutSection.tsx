@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
 import { Copy, Check } from "lucide-react";
 import { Section } from "@/components/layout/Section";
-import LinkButton from "../ui/LinkButton";
+import { LinkButton } from "../ui/LinkButton";
 import artur from "@/public/artur.jpeg";
 import { DitherHover } from "@/components/ui/DitherHover";
 
@@ -58,20 +58,20 @@ export function AboutPreview() {
             <h3 className="font-bricolage font-semibold text-2xl">
               Oii! Sou o Artur Medeiros
             </h3>
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-gs-600 leading-relaxed">
               Sou um UI &amp; Product Designer e trabalho principalmente com
               produtos digitais. Também atuo com desenvolvimento web, identidade
               visual e direção de arte, sempre olhando para a relação entre
               interface, percepção e experiência.
             </p>
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-gs-600 leading-relaxed">
               Além dos projetos para clientes, eu trato o design como uma
               prática de pesquisa. Gosto de investigar os conceitos que
               sustentam uma interface, e costumo construir pequenas ferramentas
               quando o processo pede. Registrar as razões por trás de cada
               decisão é o que faz um trabalho poder ser explicado e refeito.
             </p>
-            <p className="text-gray-600 leading-relaxed">
+            <p className="text-gs-600 leading-relaxed">
               Este portfólio reúne o que faço e o que ando pensando. A ideia de{" "}
               <span className="underline decoration-dotted decoration-gs-500 underline-offset-4">
                 evergreen

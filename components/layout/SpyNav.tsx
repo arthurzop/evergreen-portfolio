@@ -6,7 +6,7 @@ import { scrollToSection } from "@/lib/smooth-scroll";
 
 const LABEL_VISIBLE_MS = 1000;
 
-export default function SpyNav() {
+export function SpyNav() {
   const { items, activeId } = useToc();
   const [isHovered, setIsHovered] = useState(false);
   const [recentlyChanged, setRecentlyChanged] = useState(true);

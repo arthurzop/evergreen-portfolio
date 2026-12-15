@@ -57,17 +57,6 @@ html.lenis body {
   overflow: hidden;
 }
 
-.article-columns h2,
-.article-columns h3,
-.article-columns h4,
-.article-columns blockquote,
-.article-columns ul,
-.article-columns ol,
-.article-columns img {
-  break-inside: avoid;
-}
-
-/* Hex color swatch (MDX) */
 .hex-swatch {
   display: inline-flex;
   align-items: center;

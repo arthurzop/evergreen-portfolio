@@ -1,4 +1,4 @@
-export default function Footer() {
+export function Footer() {
   return (
     <div className="px-4 md:px-24 lg:px-24 2xl:px-64 text-sm py-8 bg-off-white/50">
       <div className="px-6 md:px-8 flex gap-2 md:flex-row md:items-center justify-between rounded-2xl md:rounded-full border border-white/30 bg-white/45 py-4 shadow-sm backdrop-blur-md w-full text-gs-700">

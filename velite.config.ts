@@ -28,7 +28,7 @@ const projects = s
     description: s.string(),
     client: s.string(),
     category: s.array(s.string()),
-    type: s.string().default("Client Work"),
+    type: s.string().default("Trabalho para cliente"),
     year: s.string(),
     order: s.number().default(999),
     featured: s.boolean().default(false),

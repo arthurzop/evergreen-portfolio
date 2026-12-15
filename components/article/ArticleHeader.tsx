@@ -19,8 +19,8 @@ export function ArticleHeader({ article }: { article: Article }) {
     <header className="flex flex-col gap-6 py-2">
       <div className="flex flex-col gap-2">
         <h1 className="font-bricolage text-4xl md:text-5xl font-bold">/{article.title}</h1>
-        <p className="text-gray-500 text-lg">{article.subtitle}</p>
-        <span className="text-sm text-gray-400">{formattedDate}</span>
+        <p className="text-gs-500 text-lg">{article.subtitle}</p>
+        <span className="text-sm text-gs-400">{formattedDate}</span>
       </div>
 
       <div className="relative aspect-video rounded-xl overflow-hidden">

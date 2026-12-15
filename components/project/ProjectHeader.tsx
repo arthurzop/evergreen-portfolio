@@ -18,7 +18,7 @@ export function ProjectHeader({ project }: { project: Project }) {
             /{project.title}
           </h1>
         </div>
-        <div className="flex flex-col gap-2 text-sm text-gray-500">
+        <div className="flex flex-col gap-2 text-sm text-gs-500">
           <span className="flex justify-between gap-6">
             <span className="uppercase">ano: </span>
             <span className="text-gs-800">{project.year}</span>

@@ -6,7 +6,7 @@ import { RegisterToc } from "@/components/layout/RegisterToc";
 import { MdxContent } from "@/components/project/MdxContent";
 import { ArticleHeader } from "@/components/article/ArticleHeader";
 import { ProjectNav } from "@/components/project/ProjectNav";
-import SpyNav from "@/components/layout/SpyNav";
+import { SpyNav } from "@/components/layout/SpyNav";
 
 export function generateStaticParams() {
   return writing.map((a) => ({ slug: a.slug }));
@@ -97,16 +97,9 @@ export default async function ArticlePage({
         basePath="/writing"
         backLabel="Todos os Textos"
       />
-      <div className="article prose prose-neutral max-w-none prose-h2:font-bricolage prose-h2:text-3xl prose-h2:font-bold prose-h2:mt-16 prose-h2:mb-4 prose-h3:font-bricolage prose-h3:text-xl prose-h3:font-semibold prose-h3:mt-8 prose-p:text-gray-600 prose-p:leading-relaxed prose-strong:text-black text-justify">
+      <div className="article prose prose-neutral max-w-none prose-h2:font-bricolage prose-h2:text-3xl prose-h2:font-bold prose-h2:mt-16 prose-h2:mb-4 prose-h3:font-bricolage prose-h3:text-xl prose-h3:font-semibold prose-h3:mt-8 prose-p:text-gs-600 prose-p:leading-relaxed prose-strong:text-black text-justify">
         <MdxContent code={article.body} />
       </div>
-
-      <ProjectNav
-        prev={prev}
-        next={next}
-        basePath="/writing"
-        backLabel="Todos os Textos"
-      />
     </article>
   );
 }

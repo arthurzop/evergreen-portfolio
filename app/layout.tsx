@@ -1,6 +1,6 @@
-import SideNav from "@/components/layout/SideNav";
-import Footer from "@/components/home-sections/Footer";
-import TopButton from "@/components/ui/TopButton";
+import { SideNav } from "@/components/layout/SideNav";
+import { Footer } from "@/components/home-sections/Footer";
+import { TopButton } from "@/components/ui/TopButton";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import type { Metadata } from "next";
 import { Geist, Bricolage_Grotesque } from "next/font/google";

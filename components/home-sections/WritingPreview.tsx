@@ -11,7 +11,7 @@ import {
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { featuredWriting, orderedWriting } from "@/lib/content-order";
-import LinkButton from "../ui/LinkButton";
+import { LinkButton } from "../ui/LinkButton";
 
 const container: Variants = {
   hidden: {},

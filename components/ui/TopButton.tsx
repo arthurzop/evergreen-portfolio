@@ -1,4 +1,3 @@
-// components/BackToTopButton.tsx
 "use client";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
@@ -6,7 +5,7 @@ import * as L from "lucide-react";
 
 const SCROLL_THRESHOLD = 600;
 
-export default function TopButton() {
+export function TopButton() {
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
 

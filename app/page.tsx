@@ -1,5 +1,5 @@
 "use client";
-import SpyNav from "@/components/layout/SpyNav";
+import { SpyNav } from "@/components/layout/SpyNav";
 import { RegisterToc } from "@/components/layout/RegisterToc";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { Hero } from "@/components/home-sections/Hero";

@@ -6,7 +6,7 @@ import { motion, useInView, type Variants } from "motion/react";
 import { Section } from "@/components/layout/Section";
 import { featuredVisuals, orderedVisuals } from "@/lib/content-order";
 import { VisualModal } from "@/components/visuals/VisualModal";
-import LinkButton from "../ui/LinkButton";
+import { LinkButton } from "../ui/LinkButton";
 
 const container: Variants = {
   hidden: {},

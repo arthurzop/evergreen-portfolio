@@ -6,7 +6,7 @@ import { motion, useInView, type Variants } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { featuredProjects } from "@/lib/content-order";
-import LinkButton from "../ui/LinkButton";
+import { LinkButton } from "../ui/LinkButton";
 
 const container: Variants = {
   hidden: {},

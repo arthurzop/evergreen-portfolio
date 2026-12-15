@@ -8,7 +8,7 @@ type LinkButtonProps = {
   href: string;
 };
 
-export default function LinkButton({ text, href }: LinkButtonProps) {
+export function LinkButton({ text, href }: LinkButtonProps) {
   return (
     <Link
       href={href}

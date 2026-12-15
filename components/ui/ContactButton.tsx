@@ -7,7 +7,7 @@ import { scrollToSection } from "@/lib/smooth-scroll";
 
 
 
-export default function ContactButton() {
+export function ContactButton() {
   const [hovered, setHovered] = useState(false);
 
   function handleClick(e: React.MouseEvent) {

@@ -45,7 +45,7 @@ export default function NotFound() {
           delay: 0.25,
           ease: "easeOut",
         }}
-        className="text-gray-500 max-w-md"
+        className="text-gs-500 max-w-md"
       >
         O que você está procurando não existe (ou ainda não foi escrito).
       </motion.p>

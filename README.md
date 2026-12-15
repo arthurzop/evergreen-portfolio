@@ -18,7 +18,7 @@ Em vez de montar uma “versão 2026” e aposentar ela depois, a ideia aqui é 
 - [Next.js](https://nextjs.org/) 16 (App Router) + React 19
 - [Velite](https://velite.js.org/) + MDX para conteúdo tipado e versionado no Git
 - [Tailwind CSS](https://tailwindcss.com/) v4 + `@tailwindcss/typography`
-- [Motion](https://motion.dev/) e [GSAP](https://gsap.com/) para microinterações/animações
+- [Motion](https://motion.dev/) para microinterações/animações
 - [Lucide](https://lucide.dev/) para ícones
 - [Vercel Analytics](https://vercel.com/analytics)
 - Deploy na [Vercel](https://vercel.com/)

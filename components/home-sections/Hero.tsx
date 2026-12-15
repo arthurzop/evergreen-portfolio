@@ -2,7 +2,7 @@
 import { motion } from "motion/react";
 import { Section } from "@/components/layout/Section";
 import Link from "next/link";
-import ContactButton from "@/components/ui/ContactButton";
+import { ContactButton } from "@/components/ui/ContactButton";
 
 export function Hero() {
   const easter_egg = "https://youtu.be/RKybAhTw8iE";
@@ -17,7 +17,7 @@ export function Hero() {
         transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
         className="font-medium"
       >
-        Hi! I&apos;m Artur Medeiros <br />
+        oii! sou um <br />
       </motion.p>
       <motion.p
         initial={{ opacity: 0, y: 16 }}

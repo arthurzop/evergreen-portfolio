@@ -76,7 +76,7 @@ export default function WritingIndexPage() {
               <p className="text-sm text-gs-600 max-w-xl">
                 {article.description}
               </p>
-              <span className="inline-flex items-center gap-1 text-sm mt-2 text-gray-700 group-hover:text-green-700 transition-colors w-fit">
+              <span className="inline-flex items-center gap-1 text-sm mt-2 text-gs-700 group-hover:text-green-700 transition-colors w-fit">
                 ver <ArrowUpRight size={14} />
               </span>
             </div>

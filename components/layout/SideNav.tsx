@@ -6,13 +6,14 @@ import { motion, type Variants } from "motion/react";
 import * as L from "lucide-react";
 import { useToc } from "@/lib/toc-context";
 import { FullMenu } from "@/components/layout/FullMenu";
+import { scrollToSection } from "@/lib/smooth-scroll";
 
 const navItems = [
-  { href: "/", icon: L.Home, label: "Home" },
-  { href: "/projects", icon: L.Globe, label: "Projects" },
-  { href: "/writing", icon: L.Feather, label: "Writing" },
+  { href: "/", icon: L.Home, label: "Início" },
+  { href: "/projects", icon: L.Globe, label: "Projetos" },
+  { href: "/writing", icon: L.Feather, label: "Escrita" },
   { href: "/visuals", icon: L.Images, label: "Visuals" },
-  { href: "/#about", icon: L.Info, label: "About me" },
+  { href: "/#about", icon: L.Info, label: "Sobre mim" },
 ];
 
 const container: Variants = {
@@ -24,7 +25,7 @@ const item: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
 };
 
-export default function SideNav() {
+export function SideNav() {
   const pathname = usePathname();
   const { items, activeId } = useToc();
   const activeIndex = items.findIndex((i) => i.id === activeId);
@@ -36,13 +37,12 @@ export default function SideNav() {
   function handleHomeClick(e: React.MouseEvent<HTMLAnchorElement>) {
     if (pathname === "/") {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollToSection("hero");
     }
   }
 
   return (
     <>
-      {/* ── Desktop: pill vertical fixa na lateral ── */}
       <motion.div
         initial={{ opacity: 0, x: -16 }}
         animate={{ opacity: 1, x: 0 }}
@@ -66,7 +66,7 @@ export default function SideNav() {
             variants={container}
             initial="hidden"
             animate="show"
-            className="flex flex-col gap-3 items-center divide-gray-300/70 divide-y"
+            className="flex flex-col gap-3 items-center divide-gs-300/70 divide-y"
           >
             {navItems.map(({ href, icon: Icon, label }) => {
               const isActive = pathname === href;
@@ -80,7 +80,7 @@ export default function SideNav() {
                     className={`block transition-colors ${
                       isActive
                         ? "text-green-700"
-                        : "text-gray-600 hover:text-green-700"
+                        : "text-gs-600 hover:text-green-700"
                     }`}
                   >
                     <Icon size={18} strokeWidth={1.5} />
@@ -108,7 +108,7 @@ export default function SideNav() {
         <button
           onClick={() => setMenuOpen(true)}
           aria-label="Abrir menu"
-          className="cursor-pointer text-gray-600 transition-colors hover:text-green-700"
+          className="cursor-pointer text-gs-600 transition-colors hover:text-green-700"
         >
           <L.Menu size={20} strokeWidth={1.5} />
         </button>
