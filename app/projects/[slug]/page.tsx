@@ -83,7 +83,6 @@ export default async function ProjectPage({
         </div>
         <ProjectLinksBar links={project.links} />
       </div>
-      <ProjectNav prev={prev} next={next} />
     </article>
   );
 }

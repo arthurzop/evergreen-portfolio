@@ -82,7 +82,7 @@ export default async function ArticlePage({
   };
 
   return (
-    <article className="px-4 md:px-24 2xl:px-64 py-32 flex flex-col gap-16 font-geist mx-auto w-full bg-off-white/50">
+    <article className="px-4 md:px-24 2xl:px-64 pt-32 pb-8 flex flex-col gap-16 font-geist mx-auto w-full bg-off-white/50">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
