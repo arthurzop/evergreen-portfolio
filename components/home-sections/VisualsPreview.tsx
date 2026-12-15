@@ -18,6 +18,8 @@ const card: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
 };
 
+const ROW_HEIGHT = 280;
+
 type Visual = (typeof orderedVisuals)[number];
 
 export function VisualsPreview() {
@@ -48,25 +50,30 @@ export function VisualsPreview() {
         variants={container}
         initial="hidden"
         animate={isInView ? "show" : "hidden"}
-        className="columns-2 md:columns-3 gap-4"
+        className="flex flex-wrap gap-4"
       >
-        {featured.map((visual) => (
-          <motion.button
-            key={visual.slug}
-            variants={card}
-            onClick={() => setOpenSlug(visual.slug)}
-            className="block w-full mb-4 break-inside-avoid group cursor-pointer"
-          >
-            <Image
-              src={visual.images[0].src}
-              alt={visual.title}
-              width={visual.images[0].width}
-              height={visual.images[0].height}
-              className="w-full h-auto rounded-xl border border-white/30 transition-transform duration-300 group-hover:scale-[1.01]"
-              sizes="(min-width: 768px) 33vw, 50vw"
-            />
-          </motion.button>
-        ))}
+        {featured.map((visual) => {
+          const ratio = visual.images[0].width / visual.images[0].height;
+
+          return (
+            <motion.button
+              key={visual.slug}
+              variants={card}
+              onClick={() => setOpenSlug(visual.slug)}
+              style={{ flexGrow: ratio, flexBasis: `${ratio * ROW_HEIGHT}px` }}
+              className="group min-w-0 cursor-pointer"
+            >
+              <Image
+                src={visual.images[0].src}
+                alt={visual.title}
+                width={visual.images[0].width}
+                height={visual.images[0].height}
+                className="block h-auto w-full rounded-xl border border-white/30 transition-transform duration-300 group-hover:scale-[1.01]"
+                sizes="(min-width: 768px) 33vw, 50vw"
+              />
+            </motion.button>
+          );
+        })}
       </motion.div>
 
       {openVisual && (
