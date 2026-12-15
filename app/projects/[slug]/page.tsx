@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { projects } from "#site/content";
+import { orderedProjects } from "@/lib/content-order";
 import { RegisterToc } from "@/components/layout/RegisterToc";
 import { MdxContent } from "@/components/project/MdxContent";
 import { ProjectHeader } from "@/components/project/ProjectHeader";
@@ -56,12 +57,12 @@ export default async function ProjectPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const index = projects.findIndex((p) => p.slug === slug);
-  const project = projects[index];
+  const index = orderedProjects.findIndex((p) => p.slug === slug);
+  const project = orderedProjects[index];
   if (!project) notFound();
 
-  const prev = projects[index - 1];
-  const next = projects[index + 1];
+  const prev = orderedProjects[index - 1];
+  const next = orderedProjects[index + 1];
   const toc = project.toc.map((h) => ({ id: h.id, label: h.label }));
 
   return (

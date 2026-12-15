@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useInView, type Variants } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/layout/Section";
-import { writing } from "#site/content";
+import { featuredWriting } from "@/lib/content-order";
 import LinkButton from "../ui/LinkButton";
 
 const container: Variants = {
@@ -22,9 +22,7 @@ export function WritingPreview() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-15%" });
 
-  const articles = [...writing]
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .slice(0, 3);
+  const articles = featuredWriting.slice(0, 3);
 
   return (
     <Section id="writing" className="justify-between bg-off-white/50">

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useInView, type Variants } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/layout/Section";
-import { projects } from "#site/content";
+import { featuredProjects } from "@/lib/content-order";
 import LinkButton from "../ui/LinkButton";
 
 const container: Variants = {
@@ -21,7 +21,7 @@ const card: Variants = {
 export function ProjectsPreview() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-15%" });
-  const featured = projects.slice(0, 3);
+  const featured = featuredProjects.slice(0, 3);
 
   return (
     <Section

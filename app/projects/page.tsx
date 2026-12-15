@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { BackLink } from "@/components/ui/BackLink";
-import { projects } from "#site/content";
+import { orderedProjects } from "@/lib/content-order";
 
 export const metadata: Metadata = {
   title: "Projetos — Artur Medeiros",
@@ -44,7 +44,7 @@ export default function ProjectsIndexPage() {
       </div>
 
       <div className="flex flex-col lg:grid grid-cols-2 gap-x-6 gap-y-6  md:gap-y-12">
-        {projects.map((project) => (
+        {orderedProjects.map((project) => (
           <Link
             key={project.slug}
             href={`/projects/${project.slug}`}

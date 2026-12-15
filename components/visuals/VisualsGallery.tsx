@@ -2,19 +2,19 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { visuals } from "#site/content";
+import { orderedVisuals } from "@/lib/content-order";
 import { VisualModal } from "@/components/visuals/VisualModal";
 
 export function VisualsGallery() {
   const [openSlug, setOpenSlug] = useState<string | null>(null);
 
-  const openIndex = visuals.findIndex((v) => v.slug === openSlug);
-  const openVisual = openIndex >= 0 ? visuals[openIndex] : null;
+  const openIndex = orderedVisuals.findIndex((v) => v.slug === openSlug);
+  const openVisual = openIndex >= 0 ? orderedVisuals[openIndex] : null;
 
   return (
     <>
       <div className="columns-1 sm:columns-2 lg:columns-4 gap-4">
-        {visuals.map((visual) => (
+        {orderedVisuals.map((visual) => (
           <button
             key={visual.slug}
             onClick={() => setOpenSlug(visual.slug)}

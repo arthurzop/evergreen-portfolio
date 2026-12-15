@@ -30,6 +30,8 @@ const projects = s
     category: s.array(s.string()),
     type: s.string().default("Client Work"),
     year: s.string(),
+    order: s.number().default(999),
+    featured: s.boolean().default(false),
     cover: s.image(),
     links: s
       .array(s.object({ label: s.string(), url: s.string() }))
@@ -46,6 +48,8 @@ const writing = s
     subtitle: s.string(),
     description: s.string(),
     date: s.isodate(),
+    order: s.number().default(999),
+    featured: s.boolean().default(false),
     cover: s.image(),
     raw: s.raw(),
     body: s.mdx(),
@@ -57,6 +61,8 @@ const visuals = s.object({
   title: s.string(),
   type: s.string(),
   date: s.isodate(),
+  order: s.number().default(999),
+  featured: s.boolean().default(false),
   tags: s.array(s.string()).default([]),
   images: s.array(s.image()),
 });

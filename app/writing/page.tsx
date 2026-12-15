@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { BackLink } from "@/components/ui/BackLink";
-import { writing } from "#site/content";
+import { orderedWriting } from "@/lib/content-order";
 
 export const metadata: Metadata = {
   title: "Escrita — Artur Medeiros",
@@ -28,9 +28,7 @@ export const metadata: Metadata = {
 };
 
 export default function WritingIndexPage() {
-  const articles = [...writing].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-  );
+  const articles = orderedWriting;
 
   return (
     <main className="px-4 md:px-24 2xl:px-64 pt-32 pb-16 flex flex-col gap-12 font-geist bg-off-white/50 min-h-screen">

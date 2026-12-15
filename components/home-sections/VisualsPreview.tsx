@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useInView, type Variants } from "motion/react";
 import { Section } from "@/components/layout/Section";
-import { visuals } from "#site/content";
+import { featuredVisuals, orderedVisuals } from "@/lib/content-order";
 import { VisualModal } from "@/components/visuals/VisualModal";
 import LinkButton from "../ui/LinkButton";
 
@@ -18,16 +18,17 @@ const card: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
 };
 
-type Visual = (typeof visuals)[number];
+type Visual = (typeof orderedVisuals)[number];
 
 export function VisualsPreview() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-15%" });
   const [openSlug, setOpenSlug] = useState<string | null>(null);
 
-  const featured = visuals.slice(3, 6);
-  const openIndex = visuals.findIndex((v) => v.slug === openSlug);
-  const openVisual: Visual | null = openIndex >= 0 ? visuals[openIndex] : null;
+  const featured = featuredVisuals.slice(0, 3);
+  const openIndex = orderedVisuals.findIndex((v) => v.slug === openSlug);
+  const openVisual: Visual | null =
+    openIndex >= 0 ? orderedVisuals[openIndex] : null;
 
   return (
     <Section id="visuals" className="justify-between bg-off-white/50">

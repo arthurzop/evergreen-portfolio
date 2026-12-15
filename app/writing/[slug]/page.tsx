@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { writing } from "#site/content";
+import { orderedWriting } from "@/lib/content-order";
 import { RegisterToc } from "@/components/layout/RegisterToc";
 import { MdxContent } from "@/components/project/MdxContent";
 import { ArticleHeader } from "@/components/article/ArticleHeader";
@@ -57,12 +58,12 @@ export default async function ArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const index = writing.findIndex((a) => a.slug === slug);
-  const article = writing[index];
+  const index = orderedWriting.findIndex((a) => a.slug === slug);
+  const article = orderedWriting[index];
   if (!article) notFound();
 
-  const prev = writing[index - 1];
-  const next = writing[index + 1];
+  const prev = orderedWriting[index - 1];
+  const next = orderedWriting[index + 1];
   const toc = article.toc.map((h) => ({ id: h.id, label: h.label }));
 
   const jsonLd = {
