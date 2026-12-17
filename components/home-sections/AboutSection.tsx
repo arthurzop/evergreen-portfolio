@@ -31,7 +31,7 @@ export function AboutPreview() {
   return (
     <Section id="about" className="bg-off-white/50 items-center">
       <div className="font-bricolage flex flex-col gap-2 w-full">
-        <h2 className="text-4xl md:text-6xl font-bold capitalize">
+        <h2 className="font-bricolage text-4xl md:text-5xl font-bold capitalize">
           /sobre mim
         </h2>
         <p className="text-gs-400 hover:text-gs-600 flex items-center gap-2 w-fit">

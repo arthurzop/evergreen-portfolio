@@ -31,7 +31,7 @@ export function ProjectsPreview() {
     >
       <div className="flex flex-wrap items-center justify-between">
         <div className="font-bricolage flex flex-col gap-2">
-          <h2 className="text-4xl md:text-6xl font-bold capitalize">/projetos</h2>
+          <h2 className="font-bricolage text-4xl md:text-5xl font-bold capitalize">/projetos</h2>
           <p className="text-gs-400 hover:text-gs-600 flex items-center gap-2 w-fit">
             <span>↳</span> uma coleção de produtos, identidades e experiências
             digitais construídas a partir de pesquisa, sistemas e execução
