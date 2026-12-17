@@ -17,7 +17,7 @@ export function Hero() {
         transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
         className="font-medium"
       >
-        oii! sou um <br />
+        oii! sou o Artur <br />
       </motion.p>
       <motion.p
         initial={{ opacity: 0, y: 16 }}
